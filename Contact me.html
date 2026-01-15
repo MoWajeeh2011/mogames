@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Me | MoGames</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      background: #00ff00;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 1000;
+      box-shadow: 0 5px 20px #009900;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      background: #ffffff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      color: #009900;
+      text-decoration: none;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      background: #66ff66;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #000;
+      box-shadow: 0 5px 10px #009900;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-4px) scale(1.1);
+      background: #ffffff;
+    }
+
+    /* ===== MAIN ===== */
+    .contact-main {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+
+    .contact-box {
+      background: #66ff66;
+      padding: 35px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 15px 30px #009900;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .contact-box h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contact-box form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-box input,
+    .contact-box textarea {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .contact-box textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .contact-box button {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      background: #ffffff;
+      color: #009900;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 10px #009900;
+    }
+
+    .contact-box button:hover {
+      transform: translateY(-3px);
+    }
+
+    .back-home {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .back-home a {
+      color: #009900;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #00ff00;
+      box-shadow: 0 -5px 20px #009900;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      padding: 40px 8%;
+    }
+
+    .footer-box h4,
+    .footer-box h3 {
+      margin-bottom: 12px;
+    }
+
+    .footer-box a {
+      display: block;
+      text-decoration: none;
+      color: #000;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      background: #66ff66;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #000;
+      box-shadow: 0 5px 10px #009900;
+      transition: 0.3s;
+    }
+
+    .footer-social a:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      background: #00ff00;
+      font-size: 13px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== PROFILE ===== */
+    .profile {
+      position: relative;
+    }
+
+    .profile img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 5px #009900;
+    }
+
+    .profile-menu {
+      position: absolute;
+      top: 55px;
+      right: 0;
+      width: 135px;
+      background: #66ff66;
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 5px 15px #009900;
+    }
+
+    .profile-menu a {
+      display: block;
+      padding: 8px 15px;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .profile-menu a:hover {
+      background: #00ff00;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">MoGames</a>
+
+    <div class="social-icons">
+      <a href="https://www.youtube.com/@Moayad_Tub" target="_blank"><i class="bx bxl-youtube"></i></a>
+      <a href="https://www.instagram.com/mowajeeh2011/" target="_blank"><i class="bx bxl-instagram"></i></a>
+      <a href="https://github.com/MoWajeeh2011" target="_blank"><i class="bx bxl-github"></i></a>
+      <a href="https://open.spotify.com/user/3176ehazs6f7g5pmpk7y3btgbsi4?si=48bb196fa40d4c6a" target="_blank"><i
+          class="bx bxl-spotify"></i></a>
+    </div>
+
+    <div class="profile">
+      <img
+        src="https://png.pngtree.com/png-vector/20250220/ourmid/pngtree-anonymous-user-avatar-with-glitch-effect-vector-png-image_15542337.png"
+        alt="profile" id="profileBtn" />
+      <div class="profile-menu" id="profileMenu">
+        <a href="./about.html">About Me</a>
+        <!-- <a href="#">Settings</a> -->
+        <!-- <a href="#">Logout</a> -->
+      </div>
+    </div>
+
+  </header>
+
+  <main class="contact-main">
+    <div class="contact-box">
+      <h1>Contact Me</h1>
+      <p>Send me a message and I’ll reply as soon as possible</p>
+
+      <form action="https://formspree.io/f/mpqqzdwr" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="back-home">
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-box">
+        <h3>MoGames</h3>
+        <p>Online gaming platform made with ❤️ by Moayad</p>
+      </div>
+
+      <div class="footer-box">
+        <h4>Links</h4>
+        <a href="about.html">About Me</a>
+      </div>
+
+      <div class="footer-box">
+        <h4>Social</h4>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@Moayad_Tub" target="_blank"><i class="bx bxl-youtube"></i></a>
+          <a href="https://instagram.com/mr7.momo" target="_blank"><i class="bx bxl-instagram"></i></a>
+          <a href="https://github.com/MoWajeeh2011" target="_blank"><i class="bx bxl-github"></i></a>
+          <a href="https://open.spotify.com/user/3176ehazs6f7g5pmpk7y3btgbsi4?si=48bb196fa40d4c6ahttps://spotify.com"
+            target="_blank"><i class="bx bxl-spotify"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 MoGames – All Rights Reserved
+    </div>
+  </footer>
+
+</body>
+
+</html>
